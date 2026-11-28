@@ -151,7 +151,7 @@ jobs:
               path: BPCalculator.Performance/Stress_Test.js
 
      Security-Scan:
-          needs: [Deploy-Staging]
+          needs: [Performance-Testing]
           runs-on: ubuntu-latest
           permissions:
             contents: read 
