@@ -172,8 +172,9 @@ jobs:
             uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25  # Version 0.15.0 https://github.com/zaproxy/action-baseline/commit/de8ad967d3548d44ef623df22cf95c3b0baf8b25
             with:
               target: ${{ env.BASE_URL }}
+              rules_file_name: '.zap/rules.tsv'
               allow_issue_writing: false
-              fail_action: false
+              fail_action: true
 
    
      Swap-Production:
