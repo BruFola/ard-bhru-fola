@@ -60,7 +60,7 @@ namespace BPCalculator
             get
             {
 
-                if ((BloodPressureDifference * 4) < Systolic)
+                if ((BloodPressureDifference * 4) <= Systolic)
                 {
                     return PulsePressureCategory.Narrow;
                 }
