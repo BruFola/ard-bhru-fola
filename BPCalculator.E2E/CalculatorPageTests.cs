@@ -11,7 +11,7 @@ public class CalculatorPagesTests  : PageTest
     public async Task HomePage_Loads_ShowHeadings() 
     {
         await Page.GotoAsync(baseUrl);
-        await Expect(Page.Locator("h4")).ToHaveTextAsync("Blood Pressure Category Calculator");
+        await Expect(Page.Locator("h4")).ToHaveTextAsync("Blood and Pulse Pressure Category Calculator");
     }
 
 
