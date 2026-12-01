@@ -156,6 +156,20 @@ public class BloodPressureUnitTests
         // Assert.Contains(validationResults, vr => vr.ErrorMessage == "Invalid Diastolic Value"); validation attribute is not working for diastolic value, need to investigate why
         //
     }
+
+      [Fact]
+    public void WhatisBloodPressureDifference()
+    {
+        // create a new instance of the BloodPressure class
+        var ardbhru = new BloodPressure
+        {
+            Systolic = 120,
+            Diastolic = 80
+        };
+
+        // Assert that the BloodPressureDifference property returns the expected value
+        Assert.Equal(40, ardbhru.BloodPressureDifference);
+    }
     [Fact]
     public void Whatisthebloodpressurecategory()
     {
@@ -177,7 +191,7 @@ public class BloodPressureUnitTests
     [InlineData(120, 70, BPCategory.PreHigh)]
     [InlineData(110, 80, BPCategory.PreHigh)]
     [InlineData(119, 79, BPCategory.Ideal)]
-    [InlineData(85, 70, BPCategory.Ideal)]    // bug - should it be if either is below the threshold then it should be low ?
+    [InlineData(85, 70, BPCategory.Ideal)]    
     [InlineData(89, 59, BPCategory.Low)]
     [InlineData(90, 40, BPCategory.Ideal)]
 
@@ -199,7 +213,60 @@ public class BloodPressureUnitTests
     }
 
 
-    // Test for invalid blood pressure values
+     [Fact]
+    public void WhatisthePulsePressurecategory()
+    {
+        // create a new instance of the BloodPressure class
+        var ardbhru = new BloodPressure
+        {
+            Systolic = 130,
+            Diastolic = 85
+        };
+
+        // Assert that the Category property returns the expected value
+        Assert.Equal(PulsePressureCategory.Normal, ardbhru.PulsePressure);
+    }
+
+
+  
+
+    [Theory]
+    [InlineData(140, 60, PulsePressureCategory.Wide)]
+    [InlineData(120, 50, PulsePressureCategory.Wide)]
+    [InlineData(110, 80, PulsePressureCategory.Normal)]
+    [InlineData(119, 79, PulsePressureCategory.Normal)]
+    [InlineData(85, 70, PulsePressureCategory.Narrow)]    
+    [InlineData(89, 69, PulsePressureCategory.Narrow)]
+    [InlineData(90, 40, PulsePressureCategory.Normal)]
+
+    // Boundary test cases for pulse pressure category
+    [InlineData(120, 90, PulsePressureCategory.Narrow)] // Narrow: 30, Systolic: 120
+    [InlineData(140, 80, PulsePressureCategory.Wide)] // Wide: 60, Systolic: 140
+
+// Examples from User Story
+    [InlineData(120, 80, PulsePressureCategory.Normal)] // Normal: 40, Systolic: 120
+    [InlineData(120, 100, PulsePressureCategory.Narrow)] // Narrow: 20, Systolic: 120
+    [InlineData(150, 80, PulsePressureCategory.Wide )] // Wide: 70, Systolic: 150
+    
+
+      public void Whatisthepulsepressurecategory_batch(int sys, int dia, PulsePressureCategory expectedPulsePressure)
+    {
+        // create a new instance of the BloodPressure class
+        var ardbhru = new BloodPressure();
+
+        // Set the Systolic and Diastolic properties
+        ardbhru.Systolic = sys;
+        ardbhru.Diastolic = dia;
+        var result = ardbhru.PulsePressure;
+
+
+
+        // Assert that the Category property returns the expected value
+        Assert.Equal(expectedPulsePressure, result);
+
+    }
+
+
 
 
 
