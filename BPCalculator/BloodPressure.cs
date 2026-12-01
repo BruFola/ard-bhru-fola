@@ -7,15 +7,22 @@ namespace BPCalculator
     // BP categories
     public enum BPCategory
     {
-        [Display(Name="Low Blood Pressure")] Low,
-        [Display(Name="Ideal Blood Pressure")]  Ideal,
-        [Display(Name="Pre-High Blood Pressure")] PreHigh,
-        [Display(Name ="High Blood Pressure")]  High,
-
-        [Display(Name="Isolated Systolic Hypertension")] IsolatedSystolicHypertension,
-        [Display(Name ="Isolated Diastolic Hypertension")]  IsolatedDiastolicHypertension
+        [Display(Name = "Low Blood Pressure")] Low,
+        [Display(Name = "Ideal Blood Pressure")] Ideal,
+        [Display(Name = "Pre-High Blood Pressure")] PreHigh,
+        [Display(Name = "High Blood Pressure")] High,
 
     };
+
+    public enum PulsePressureCategory
+    {
+        [Display(Name = "(Narrow)")] Narrow,
+        [Display(Name = "(Normal)")] Normal,
+        [Display(Name = "(Wide)")] Wide,
+
+
+    }
+
 
     public class BloodPressure
     {
@@ -24,11 +31,52 @@ namespace BPCalculator
         public const int DiastolicMin = 40;
         public const int DiastolicMax = 100;
 
+
+
         [Range(SystolicMin, SystolicMax, ErrorMessage = "Invalid Systolic Value")]
         public int Systolic { get; set; }                       // mmHG
 
         [Range(DiastolicMin, DiastolicMax, ErrorMessage = "Invalid Diastolic Value")]
         public int Diastolic { get; set; }                      // mmHG
+
+
+
+
+
+        public int BloodPressureDifference
+        {
+            get
+            {
+
+                return Systolic - Diastolic;
+
+            }
+
+        }
+
+
+        public PulsePressureCategory PulsePressure
+        {
+            get
+            {
+
+                if ((BloodPressureDifference * 4) <= Systolic)
+                {
+                    return PulsePressureCategory.Narrow;
+                }
+                else if (BloodPressureDifference < 60)
+                {
+                    return PulsePressureCategory.Normal;
+                }
+                else
+                {
+                    return PulsePressureCategory.Wide;
+                }
+
+
+
+            }
+        }
 
         // calculate BP category
         public BPCategory Category
@@ -44,18 +92,18 @@ namespace BPCalculator
                 {
                     return BPCategory.PreHigh;
                 }
-                else if (Systolic >= 90  || Diastolic >= 60 )
+                else if (Systolic >= 90 || Diastolic >= 60)
                 {
                     return BPCategory.Ideal;
                 }
                 else
-                
+
                 {
                     return BPCategory.Low;
                 }
-            
-                
-        
+
+
+
             }
         }
     }
